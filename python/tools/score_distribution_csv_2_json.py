@@ -159,7 +159,7 @@ def single_subject(csv_file):
 # 執行腳本
 # =======================================================
 
-YEAR = 114
+YEAR = 115
 
 INPUT_CSV = f'datas/{YEAR}/subjects_combinations.csv' # 改檔名的地方
 INPUT_CSV_SINGLE = f'datas/{YEAR}/single_subject_pplcnt.csv'

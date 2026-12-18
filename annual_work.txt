@@ -16,6 +16,16 @@ https://www.ilovepdf.com/pdf_to_excel 用這個轉，超強
 2. 用get_all_details.py得到今年的結果，就這樣，記得script.js的年次要改
 
 
+---- 2026.12.18 (116 更新) ----
+
+幾個可以少做的步驟：
+- 組合人數累計表: 考分會 uac115_note 有 accu.txt (Big5)，直接取第 1,2,3,7 欄就是 subjects_combinations.csv，不用轉 PDF
+- 單科: 大考中心「各科級分人數百分比累計表」xls，取「自高分往低分累計 百分比」
+- 最低錄取分數 PDF: 115 起多了「同分參酌」欄，轉 CSV 時要拿掉 (只留 代碼,校名,系組名,採計,人數,普通生,原住民)
+- AST_school.html 可以直接 POST result_basic (match=N, my_search=檢定科目查詢) 拿，不用手動存網頁
+- 術科: practical_exam.json 沒有的話 get_all_details.py 會直接從校系分則的「術科採計項目」解析，不用再丟 Gemini
+- 更名 PDF 有字型錯字 (匍=名, 東匳=東吳, 大匌=大同, 廣半=廣告, 整匈/聯匈=整合/聯合)，長系名會被截斷，要對照實際系名
+
 ---- 2026.01.24 ----
 
 我才發現我沒有給以後的我寫怎麼取新的年份的校系分則的instruction

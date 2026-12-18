@@ -2,7 +2,7 @@ from tools.get_data_eid import extract_department_eids
 from tools.get_all_details import get_department_html_responses
 import json
 
-YEAR = 115
+YEAR = 116
 
 result = get_department_html_responses(extract_department_eids(f"datas/{YEAR}/AST_school.html"), YEAR)
 

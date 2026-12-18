@@ -11,7 +11,7 @@ const copyBtn = document.getElementById('copy-btn');
 let selectedDepts = [];
 let selectedDeptsIndexes = {};
 
-let CURRENT_YEAR = 115;
+let CURRENT_YEAR = 116;
 
 let schoolData = {};
 let astScoreDistribution = {};
@@ -80,7 +80,7 @@ async function loadData() {
         instructionBoxRight.innerHTML = `<ul class="info-list">
                     <p>你要搜尋然後點選校系這個地方才會有東西</p>
                     <p><a class="link" href="../">單系歷年資料</a> / <a class="link" href="../comparison">搜尋快速檢視</a> / <a class="link" href="https://github.com/Dream-yee/anus_shrink_test">GitHub</a></p>
-                    <p><a class="link" href="https://www.uac.edu.tw" target="_blank">考分會</a>資料連結: <a class="link" href="https://uac2.ncku.edu.tw/cross_search/" target="_blank">校系分則</a> / <a class="link" href="https://www.uac.edu.tw/uac114_note/" target="_blank">114</a> / <a class="link" href="https://www.uac.edu.tw/uac113_note/" target="_blank">113</a> / <a href="https://www.uac.edu.tw/uac112_note/" class="link" target="_blank">112</a></p>
+                    <p><a class="link" href="https://www.uac.edu.tw" target="_blank">考分會</a>資料連結: <a class="link" href="https://uac2.ncku.edu.tw/cross_search/" target="_blank">校系分則</a> / <a class="link" href="https://www.uac.edu.tw/uac115_note/" target="_blank">115</a> / <a class="link" href="https://www.uac.edu.tw/uac114_note/" target="_blank">114</a> / <a href="https://www.uac.edu.tw/uac113_note/" class="link" target="_blank">113</a></p>
                 </ul>`
         suggestionList.appendChild(instructionBoxLeft);
         selectedList.appendChild(instructionBoxRight);

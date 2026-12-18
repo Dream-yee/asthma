@@ -218,7 +218,7 @@ function displayAnimation(callback, params) {
 
 /**
  * 根據極簡主義風格，渲染單一科系的歷年數據。
- * 將最新的 115 年數據和歷史數據整合並輸出。
+ * 將最新的 116 年數據和歷史數據整合並輸出。
  */
 function displayResults() {
     // 假設 universitySelect, departmentSelect, schoolData, resultsDiv 已經在全局或父作用域中定義
@@ -252,9 +252,9 @@ function displayResults() {
     // 找出所有年份，由大到小排序
     const allYears = Object.keys(data)
         .sort((a, b) => parseInt(b) - parseInt(a));
-    const currentYear = allYears[0]; // 假設是 '115'
+    const currentYear = allYears[0]; // 假設是 '116'
 
-    // --- 2. 渲染最新年度 (Current Year: 115) 的數據 ---
+    // --- 2. 渲染最新年度 (Current Year: 116) 的數據 ---
 
     let pe_score = 0.0, pe_weight = 0; // 幾年後記得填這個坑
     

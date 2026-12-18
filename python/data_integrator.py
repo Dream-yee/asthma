@@ -5,8 +5,8 @@ import re
 
 # --- 設定常數 (保持不變) ---
 DATA_DIR = 'datas'
-CURRENT_YEAR = 115
-TARGET_START_YEAR = 112 
+CURRENT_YEAR = 116
+TARGET_START_YEAR = 113 
 OUTPUT_FILE = 'datas/historical_result.json'
 
 # --- 輔助函數 (保持不變) ---

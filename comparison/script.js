@@ -78,7 +78,7 @@ function searching(query) {
 }
 
 // --- 設定當前年份 ---
-const CURRENT_YEAR = 115;
+const CURRENT_YEAR = 116;
 const TARGET_YEARS = [CURRENT_YEAR, CURRENT_YEAR - 1, CURRENT_YEAR - 2, CURRENT_YEAR - 3];
 
 let allFilteredResults = []; // 儲存所有符合條件的結果
@@ -115,7 +115,7 @@ function renderComparisonResults(results, append = false) {
         if(!filterState.include.every(k => (currentData["科目倍數"] !== undefined && currentData["科目倍數"][k] !== undefined) || (currentData["學測標準"] !== undefined && currentData["學測標準"][k] !== undefined)))
             continue;
 
-        // 準備 114, 113 的詳細輔助 HTML;
+        // 準備 115, 114 的詳細輔助 HTML;
         
         let historyHtml = "";
         
@@ -162,7 +162,7 @@ function renderComparisonResults(results, append = false) {
                 </div>
 
                 <div class="current-standards">
-                    ${currentData ? formatCurrentYearDetails(currentData) : '<p class="no-data">尚未公佈 115 標準</p>'}
+                    ${currentData ? formatCurrentYearDetails(currentData) : '<p class="no-data">尚未公佈 116 標準</p>'}
                 </div>
             </div>
 
@@ -197,7 +197,7 @@ const observer = new IntersectionObserver((entries) => {
 observer.observe(document.getElementById('load-more-trigger'));
 
 /**
- * 專門格式化「今年 (115)」細節的函數
+ * 專門格式化「今年 (116)」細節的函數
  */
 function formatCurrentYearDetails(data) {
     let html = '';
