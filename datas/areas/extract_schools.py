@@ -1,5 +1,5 @@
 import json
-from typing import Dict
+from typing import Dict, List
 from bs4 import BeautifulSoup
 import os
 import re
@@ -52,7 +52,6 @@ def extract_schools_from_html(html_path: str, region: str) -> Dict[str, str]:
                 school_name = full_text
             
             # 將學校名稱及其區域加入結果字典
-            # 由於您可能有多個檔案要合併，這裡的邏輯是覆蓋（如果同一學校出現在不同區域，以最後一個為準）
             school_map[school_name] = region
             
     return school_map
@@ -72,7 +71,8 @@ def main():
         {"file": "高屏.html", "region": "高屏"},
     ]
     
-    all_schools: Dict[str, str] = {}
+    # 同一間學校可能有不同地區的校區 (e.g., 陽明交大、銘傳、實踐)，所以每間學校對應一個地區列表
+    all_schools: Dict[str, List[str]] = {}
 
     for item in files_to_process:
         print(f"-> 正在處理檔案: {item['file']}，區域: {item['region']}...")
@@ -80,8 +80,9 @@ def main():
         # 呼叫提取函數
         current_schools = extract_schools_from_html(item['file'], item['region'])
         
-        # 合併結果：使用字典的 update 方法進行合併
-        all_schools.update(current_schools)
+        # 合併結果：把地區加進該學校的列表
+        for school, region in current_schools.items():
+            all_schools.setdefault(school, []).append(region)
         print(f"   提取到 {len(current_schools)} 個學校。當前總計 {len(all_schools)} 個學校。")
 
 

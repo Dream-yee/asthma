@@ -75,12 +75,15 @@ function populateUniversities() {const universities = Object.keys(schoolData);
     const groupedSchools = {}; 
     
     universities.forEach(uni => {
-        const region = regionData[uni] || defaultRegion;
+        // 有些學校有跨地區的校區 (例如陽明交大)，會同時出現在多個地區
+        const regions = regionData[uni] || [defaultRegion];
         
-        if (!groupedSchools[region]) {
-            groupedSchools[region] = [];
-        }
-        groupedSchools[region].push(uni);
+        regions.forEach(region => {
+            if (!groupedSchools[region]) {
+                groupedSchools[region] = [];
+            }
+            groupedSchools[region].push(uni);
+        });
     });
     
     
